@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賞与・ボーナス 手取り＆源泉税率・月末退職社保免除トラップ防衛チェッカー</title>
+<meta name="description" content="賞与の手取り・源泉徴収税率（令和8年分算出率表）・月末退職と月末前日退職の社保免除比較を無料で試算（令和8年度基準・参考目安）。">
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>賞与・ボーナス 手取り計算<br><small>源泉所得税率＆月末退職 社保免除トラップ防衛チェッカー</small></h1>
+<p class="note">入力値はブラウザ内でのみ計算され、外部送信されません。<span class="badge">参考目安（2026年12月時点・令和8年度基準）</span>の項目は手入力で上書きできます。</p>
+<form id="f" autocomplete="off">
+<section><h2>賞与・前月給与</h2><div id="secA" class="grid"></div></section>
+<section><h2>保険料率（協会けんぽ 東京支部ほか）</h2><div id="secB" class="grid"></div></section>
+<section><h2>退職予定比較</h2><label><input type="checkbox" id="midResign" style="width:auto"> 賞与月の「月末前日退職」（社保免除）を主結果として表示する</label></section>
+<button type="button" id="reset">初期値にリセット</button>
+</form>
+<section id="result" aria-live="polite"><h2>結果</h2>
+<table><tbody>
+<tr><th>賞与額面</th><td id="rBonus"></td></tr>
+<tr><th>標準賞与額（健保 / 厚年）</th><td id="rStd"></td></tr>
+<tr><th>社会保険料合計（健保・支援金・介護・厚年・雇保）</th><td id="rSocial"></td></tr>
+<tr><th>課税対象賞与額</th><td id="rTaxable"></td></tr>
+<tr><th>適用源泉税率</th><td id="rRate"></td></tr>
+<tr><th>源泉徴収税額</th><td id="rTax"></td></tr>
+<tr><th>最終手取り額</th><td id="rNet"></td></tr>
+<tr><th>実効控除率</th><td id="rEff"></td></tr>
+<tr><th>翌年6月〜の住民税目安（賞与から天引きなし）</th><td id="rRes"></td></tr>
+</tbody></table></section>
+<section><h2>月末退職(A) vs 月末前日退職(B) 比較</h2>
+<table><tbody><tr><th>A：通常／月末退職 手取り</th><td id="cA"></td></tr><tr><th>B：月末前日退職 手取り</th><td id="cB"></td></tr><tr><th>差額（B − A）</th><td id="cD"></td></tr></tbody></table>
+<svg id="chart" viewBox="0 0 320 70" role="img" aria-label="手取り比較棒グラフ"></svg></section>
+<section><h2>注意アラート</h2><div id="warn"></div></section>
+<section><h2>確認チェックリスト</h2><pre id="cl">□ 給与明細（前月の社保控除後給与・扶養親族等の数）を確認
+□ 就業規則（賞与支給要件・月末在籍要件）を確認
+□ 退職日／転職先の入社日を調整（社保の空白期間に注意）
+□ 年末調整・確定申告に必要な書類を確認</pre><button type="button" id="copy">チェックリストをコピー</button> <span id="copied"></span></section>
+<section><h2>関連リンク</h2><ul>
+<li><a href="https://note.com/wotaby" target="_blank" rel="noopener">note：冬のボーナス手取り最大化＆退職日・年末調整 解説（480円想定）</a></li>
+<li><a href="https://www.amazon.co.jp/s?k=%E3%81%8A%E9%87%91+%E7%A8%8E%E9%87%91+%E6%89%8B%E5%8F%96%E3%82%8A&tag=henachokoo09-22" target="_blank" rel="noopener sponsored">Amazon：お金・税金・手取り防衛の書籍を探す（PR）</a></li></ul></section>
+<footer><p>免責：本ツールは概算の参考目安です。協会けんぽの実際の控除は「50銭以下切捨て・50銭超切上げ」のため、端数が .5 円のとき最大1円の差が生じ得ます。前月給与が0円または賞与（社保控除後）が前月給与の10倍超の場合は算出率表ではなく月額表を使うため、本結果は目安です。個別の判断は勤務先・税務署・年金事務所で確認してください。令和9年分以後は防衛特別所得税が加算される予定です。</p>
+<p>出典：国税庁 No.2523・令和8年分 賞与に対する源泉徴収税額の算出率の表、協会けんぽ 東京支部 令和8年度保険料額表・保険料率のお知らせ・標準賞与額、厚生労働省 令和8年度雇用保険料率、日本年金機構。</p></footer>
+</main><script src="calc.js"></script><script src="app.js"></script></body></html>

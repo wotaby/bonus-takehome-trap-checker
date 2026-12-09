@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:390,height:844}});const errs=[];
+pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});pg.on('pageerror',e=>errs.push(String(e)));
+await pg.goto('file://'+path.resolve(__dirname,'../index.html'));
+const t=async id=>(await pg.textContent('#'+id)).trim();let ok=true;const chk=(n,c)=>{console.log(c?'PASS':'FAIL',n);ok=ok&&c};
+chk('T01 net 490,956',(await t('rNet'))==='490,956円');chk('T01 tax 20,904',(await t('rTax'))==='20,904円');chk('T01 rate 4.084%',(await t('rRate'))==='4.084%');
+chk('no horizontal scroll',await pg.evaluate(()=>document.documentElement.scrollWidth<=390));
+await pg.fill('#bonus','800000');await pg.fill('#prevTaxableSalary','300000');
+chk('T05 A 640,672',(await t('cA'))==='640,672円');chk('T05 B 747,238',(await t('cB'))==='747,238円');chk('T05 diff +106,566',(await t('cD'))==='+106,566円');
+await pg.fill('#bonus','2100000');await pg.fill('#prevTaxableSalary','180000');chk('T03 ten-times alert',(await pg.textContent('#warn')).includes('10倍超'));chk('T03 net 1,771,003',(await t('rNet'))==='1,771,003円');
+await pg.reload();chk('localStorage persisted',(await pg.inputValue('#bonus'))==='2100000');
+await pg.click('#reset');chk('reset restores',(await pg.inputValue('#bonus'))==='600000');
+await pg.click('#copy');await pg.waitForTimeout(300);chk('copy feedback',(await t('copied'))==='コピーしました');
+chk('console errors 0 ('+errs.length+')',errs.length===0);await b.close();process.exit(ok?0:1)})();
